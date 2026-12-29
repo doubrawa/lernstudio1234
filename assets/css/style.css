@@ -1,4 +1,5 @@
 /* Lernstudio 1234 – Stylesheet
+   Stimmung: Schulheft am Küchentisch – Cremepapier, Nussholz, Eiche, Lampenlicht.
    Aufbau: Schriften · Grundlagen · Kopf · Einstieg · Abschnitte · Fuß · Rechtstexte */
 
 /* ---------- Schriften (liegen lokal in assets/fonts, keine Fremdserver) ---------- */
@@ -33,34 +34,35 @@
 :root {
   color-scheme: light;
 
-  --ink: #171C3A;
-  --ink-soft: #4A5372;
-  --white: #FFFFFF;
-  --paper: var(--white);
-  --blue: #2747C9;
-  --red: #D3302B;
-  --yellow: #FFC43A;
-  --green: #2A7543;
+  --ink: #502E00;    /* Nussbraun: Schrift, dunkles Band, Fuß */
+  --ink-soft: #8C6022;
+  --paper: #FFEFD3;  /* warmes Heftpapier: Seitenhintergrund */
+  --cream: #FFFAF2;  /* Karten, Etiketten, Schrift auf Farbflächen */
+  --blue: #305C6F;   /* Petrol */
+  --red: #A04000;    /* Ziegel */
+  --yellow: #F7B400; /* Honig */
+  --green: #696900;  /* Olive */
+  --wood: #D28B00;   /* helle Eiche: Tischkante und Trennlinien */
 
-  --blue-tint: #EEF2FD;
-  --yellow-tint: #FFF5D1;
-  --grid: #E3EAFB;
-  --grid-strong: #DCE5FA;
-  --line: #D5DBEE;
-  --on-dark-soft: #C9D0EC;
-  --on-blue-soft: #DCE4FB;
+  --yellow-tint: #FEE8A9;
+  --grid: #FFD790;
+  --grid-strong: #FFD288;
+  --line: #FFC966;
+  --on-dark-soft: #FFC987;
+  --lamp: rgb(255 186 74 / 0.365); /* Lampenlicht */
 
   --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-script: 'Playwrite DE LA', 'Segoe Script', 'Bradley Hand', cursive;
 
-  --radius-s: 8px;
-  --radius-m: 16px;
-  --radius-l: 24px;
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
   --radius-pill: 999px;
 
-  --shadow-cta: 0 10px 24px rgb(211 48 43 / 0.28);
-  --shadow-sheet: 0 20px 44px rgb(23 28 58 / 0.12);
+  --shadow-cta: 0 10px 24px rgb(160 64 0 / 0.28);
+  --shadow-card: 0 8px 26px rgb(108 68 0 / 0.1);
+  --shadow-sheet: 0 20px 44px rgb(108 68 0 / 0.18);
 
   /* Ab etwa 1740 px Fensterbreite wächst die Inhaltsspalte mit, ab 1600 px auch die Grundschrift (siehe html). */
   --content: clamp(1180px, 68vw, 1400px);
@@ -132,7 +134,7 @@ svg {
 }
 
 a {
-  color: var(--blue);
+  color: var(--red);
 }
 
 a:hover {
@@ -168,7 +170,7 @@ a:hover {
   padding: 12px 18px;
   border-radius: var(--radius-s);
   background: var(--ink);
-  color: var(--white);
+  color: var(--cream);
   font-weight: 600;
 }
 
@@ -178,7 +180,7 @@ a:hover {
 
 .skip-link:focus,
 .skip-link:hover {
-  color: var(--white);
+  color: var(--cream);
 }
 
 h2 {
@@ -207,7 +209,7 @@ h3 {
 }
 
 .eyebrow {
-  color: var(--blue);
+  color: var(--red);
 }
 
 .lead {
@@ -253,13 +255,13 @@ h3 {
 .btn--primary,
 .btn--primary:hover {
   background: var(--red);
-  color: var(--white);
+  color: var(--cream);
   box-shadow: var(--shadow-cta);
 }
 
 .btn--light,
 .btn--light:hover {
-  background: var(--white);
+  background: var(--cream);
   color: var(--ink);
 }
 
@@ -268,7 +270,7 @@ h3 {
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
-  background-color: var(--white);
+  background-color: var(--cream);
   background-image:
     linear-gradient(var(--grid-strong) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
@@ -276,7 +278,7 @@ h3 {
   box-shadow: var(--shadow-sheet);
 }
 
-/* Telefon und E-Mail als Textlink mit Symbol */
+/* Textlink mit Symbol: Telefon, E-Mail, Route, Sprung zum Kontakt */
 .contact-link {
   display: inline-flex;
   align-items: center;
@@ -289,7 +291,7 @@ h3 {
 }
 
 .contact-link:hover {
-  color: var(--blue);
+  color: var(--red);
 }
 
 .sheet__title {
@@ -365,19 +367,19 @@ h3 {
 }
 
 .nav a:hover {
-  color: var(--blue);
+  color: var(--red);
 }
 
 .nav a.nav__cta {
   padding-inline: 22px;
   border-radius: var(--radius-pill);
   background: var(--ink);
-  color: var(--white);
+  color: var(--cream);
 }
 
 .nav a.nav__cta:hover {
-  background: var(--blue);
-  color: var(--white);
+  background: var(--red);
+  color: var(--cream);
 }
 
 /* Schmale Fenster: Logo und „Kontakt“ in einer Zeile, die Sprunglinks darunter */
@@ -433,8 +435,9 @@ h3 {
   background-color: var(--paper);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    radial-gradient(75% 95% at 76% 12%, var(--lamp), transparent 70%);
+  background-size: 32px 32px, 32px 32px, auto;
 }
 
 .hero__inner {
@@ -461,7 +464,7 @@ h3 {
   flex-direction: column;
 }
 
-.hero__title-main {
+.hero__title-line {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.5rem, 5vw, 4.125rem);
@@ -469,58 +472,15 @@ h3 {
   letter-spacing: -0.025em;
 }
 
-/* Die Wellenlinie hängt am Schriftzug und ist deshalb immer so breit wie er. */
-.hero__title-script {
-  position: relative;
-  align-self: flex-start;
-  padding-bottom: 8px;
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-size: clamp(2rem, 4.4vw, 3.625rem);
-  line-height: 1.5;
-  color: var(--blue);
+.hero__title-accent {
+  font-style: italic;
+  color: var(--red);
 }
 
 .hero__eyebrow {
   margin-bottom: 26px;
   line-height: 1.6;
   text-wrap: balance;
-}
-
-.hero__squiggle {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 12px;
-  /* Zeichnet sich einmal von links nach rechts, sobald die Treppe fast steht. */
-  animation: squiggle-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.9s both;
-}
-
-@keyframes squiggle-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-}
-
-.hero__wide {
-  display: none;
-}
-
-@media (min-width: 781px) {
-  .hero__wide {
-    display: inline-flex;
-  }
-
-  .hero__narrow {
-    display: none;
-  }
 }
 
 /* Die Treppe 1–2–3–4 */
@@ -543,7 +503,7 @@ h3 {
   padding: clamp(8px, 1.2vw, 18px) clamp(5px, 0.9vw, 18px);
   border-radius: clamp(12px, 1.6vw, 22px) clamp(12px, 1.6vw, 22px) 0 0;
   background: var(--fill);
-  color: var(--white);
+  color: var(--cream);
   text-decoration: none;
   animation: step-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--order) * 90ms);
@@ -562,7 +522,7 @@ h3 {
 }
 
 .step:hover {
-  color: var(--white);
+  color: var(--cream);
 }
 
 .step:hover .step__label,
@@ -621,10 +581,11 @@ h3 {
   to { transform: none; }
 }
 
-/* Das Wichtigste in Kürze */
+/* Das Wichtigste in Kürze. Die Eichenkante ist der Tisch, auf dem die Treppe steht. */
 .facts {
+  border-top: 8px solid var(--wood);
   background: var(--ink);
-  color: var(--white);
+  color: var(--cream);
 }
 
 .facts__list {
@@ -722,14 +683,14 @@ h3 {
   font-weight: 800;
   font-size: 2.5rem;
   line-height: 1;
-  color: var(--white);
+  color: var(--cream);
   transform: rotate(-6deg);
 }
 
 .num--blue { background: var(--blue); }
 .num--red { background: var(--red); }
 .num--yellow { background: var(--yellow); color: var(--ink); }
-.num--white { background: var(--white); color: var(--green); }
+.num--cream { background: var(--cream); color: var(--green); }
 
 /* 1 · Lernstudio */
 .about {
@@ -739,6 +700,7 @@ h3 {
   gap: 40px clamp(32px, 6vw, 88px);
 }
 
+/* Das Porträt liegt wie ein gerahmtes Foto leicht schräg auf dem Tisch. */
 .portrait {
   position: relative;
   flex: 0 1 23.75rem;
@@ -747,12 +709,15 @@ h3 {
   display: grid;
   place-items: center;
   padding: 24px;
-  border-radius: var(--radius-l);
-  background-color: var(--blue-tint);
+  border: 10px solid var(--cream);
+  border-radius: var(--radius-m);
+  background-color: var(--yellow-tint);
   background-image:
     linear-gradient(var(--grid-strong) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
   background-size: 32px 32px;
+  box-shadow: var(--shadow-sheet);
+  transform: rotate(-1.5deg);
 }
 
 .portrait img {
@@ -820,7 +785,7 @@ h3 {
 
 .principles li {
   padding-top: 20px;
-  border-top: 2px solid var(--ink);
+  border-top: 3px solid var(--wood);
 }
 
 .principles h3 {
@@ -836,8 +801,11 @@ h3 {
 /* Leitgedanke */
 .motto {
   padding: clamp(56px, 8vw, 104px) var(--pad);
-  background: var(--blue);
-  color: var(--white);
+  /* Gedämpftes Lampenlicht: Die helle Schrift muss auch in der Mitte lesbar bleiben. */
+  background:
+    radial-gradient(55% 100% at 50% 35%, color-mix(in srgb, var(--lamp) 60%, transparent), transparent 70%),
+    var(--red);
+  color: var(--cream);
   text-align: center;
 }
 
@@ -854,118 +822,96 @@ h3 {
   margin-top: 20px;
   font-size: 0.9375rem;
   letter-spacing: 0.04em;
-  color: var(--on-blue-soft);
 }
 
-/* 2 · Angebot: die Fächer als Hefte */
-.subjects {
+/* 2 · Angebot: beide Schulstufen im Vergleich */
+.stages,
+.stages thead,
+.stages tbody {
+  display: block;
+}
+
+.stages {
+  border-bottom: 1px solid var(--line);
+}
+
+.stages__row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: 11rem repeat(2, minmax(0, 1fr));
+  align-items: baseline;
 }
 
-.heft {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  min-height: 340px;
-  padding: clamp(22px, 2.4vw, 32px);
-  border-radius: var(--radius-m);
-  color: var(--white);
+.stages__row + .stages__row,
+.stages tbody {
+  border-top: 1px solid var(--line);
 }
 
-.heft--red { background: var(--red); }
-.heft--blue { background: var(--blue); }
-.heft--green { background: var(--green); }
-
-/* Unter der Maus hebt sich ein Heft leicht vom Tisch. Reine Zier: Die Hefte sind keine Links. */
-@media (hover: hover) and (pointer: fine) {
-  .heft {
-    --tilt: -1deg;
-    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
-  }
-
-  .heft:nth-child(even) {
-    --tilt: 1deg;
-  }
-
-  .heft:hover {
-    transform: translateY(-4px) rotate(var(--tilt));
-    box-shadow: var(--shadow-sheet);
-  }
+.stages__row > * {
+  padding: 18px clamp(10px, 2vw, 24px);
+  text-align: left;
 }
 
-.heft__label {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px 20px 18px;
-  border-radius: var(--radius-s);
-  background: var(--white);
-  color: var(--blue);
+.stages__row td {
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.4;
 }
 
-/* Unter drei Spalten liegen die Hefte untereinander, ab 560 px quer: Etikett links, Schriftprobe rechts. */
-@media (max-width: 959px) {
-  .subjects {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .heft {
-    min-height: 0;
-  }
-}
-
-@media (min-width: 560px) and (max-width: 959px) {
-  .heft {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .heft__label {
-    flex: 0 1 320px;
-  }
-}
-
-.heft__row:first-child {
-  padding-bottom: 6px;
-  border-bottom: 1.5px solid var(--line);
-}
-
-.heft__key {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.stages__row .stages__topic {
+  padding-left: 0;
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
-.heft__name {
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-size: 1.625rem;
-  line-height: 1.7;
+.stages__level,
+.stages__school {
+  display: block;
 }
 
-/* In drei schmalen Spalten muss „Sachunterricht“ als längstes Wort ins Etikett passen. */
-@media (min-width: 960px) {
-  .heft__name {
-    font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+.stages__level {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.stages__school {
+  margin-top: 4px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* Schmale Fenster: Das Thema bekommt eine eigene Zeile, die beiden Spalten bleiben nebeneinander. */
+@media (max-width: 759px) {
+  .stages__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
   }
-}
 
-.heft__class {
-  font-family: var(--font-script);
-  font-size: 1.25rem;
-  line-height: 1.7;
-}
+  .stages__row > * {
+    padding-inline: 0;
+  }
 
-.heft__doodle {
-  font-family: var(--font-script);
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-  line-height: 1.6;
+  .stages__corner {
+    display: none;
+  }
+
+  .stages__row .stages__topic {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    padding-bottom: 0;
+    font-size: 0.9375rem;
+  }
+
+  .stages__row td {
+    padding-block: 2px 16px;
+  }
+
+  .stages__school {
+    font-size: 0.9375rem;
+  }
 }
 
 .extras {
@@ -993,10 +939,6 @@ h3 {
 }
 
 .extras__intro .extras__contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-  max-width: none;
   margin-top: 16px;
 }
 
@@ -1042,7 +984,7 @@ h3 {
   padding: 6px;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-pill);
-  background: var(--white);
+  background: var(--cream);
 }
 
 .term-switch button {
@@ -1068,7 +1010,7 @@ h3 {
 
 .term-switch button[aria-pressed='true'] {
   background: var(--ink);
-  color: var(--white);
+  color: var(--cream);
 }
 
 .term + .term {
@@ -1091,9 +1033,10 @@ h3 {
   flex-direction: column;
   gap: 28px;
   padding: clamp(24px, 2.6vw, 34px);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: var(--white);
+  background: var(--cream);
+  box-shadow: var(--shadow-card);
 }
 
 /* Unter drei Spalten stehen die Preise untereinander, ab 560 px als Zeile: Unterrichtszeit links, Preis rechts. */
@@ -1254,19 +1197,24 @@ h3 {
   width: 22px;
   height: 22px;
   margin-top: 3px;
-  color: var(--blue);
+  color: var(--green);
 }
 
 /* 4 · Kontakt */
 .contact {
   background: var(--green);
-  color: var(--white);
+  color: var(--cream);
 }
 
 .contact :focus-visible,
 .motto :focus-visible,
 .site-footer :focus-visible {
-  outline-color: var(--white);
+  outline-color: var(--cream);
+}
+
+/* Die Adresskarte ist selbst hell: Dort bleibt der Fokusrahmen dunkel. */
+.contact .contact__card :focus-visible {
+  outline-color: var(--blue);
 }
 
 .contact__inner {
@@ -1301,10 +1249,11 @@ h3 {
   min-width: 0;
   padding: clamp(24px, 3vw, 36px);
   border-radius: var(--radius-l);
-  background: var(--white);
+  background: var(--cream);
   color: var(--ink);
   font-size: 1.1875rem;
   line-height: 1.5;
+  box-shadow: var(--shadow-sheet);
 }
 
 .contact__card .label {
@@ -1328,6 +1277,7 @@ h3 {
 /* ---------- Fuß ---------- */
 
 .site-footer {
+  border-top: 8px solid var(--wood);
   background: var(--ink);
   color: var(--on-dark-soft);
   font-size: 0.9375rem;
@@ -1352,7 +1302,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--white);
+  color: var(--cream);
   font-weight: 600;
 }
 
@@ -1418,13 +1368,11 @@ h3 {
   }
 
   .step,
-  .hero__squiggle,
   .pricing.is-enhanced .term.is-active .plan__price {
     animation: none;
   }
 
   .btn,
-  .heft,
   .step {
     transition: none;
   }
@@ -1432,10 +1380,5 @@ h3 {
   .step:hover,
   .step:focus-visible {
     height: var(--height);
-  }
-
-  .heft:hover {
-    transform: none;
-    box-shadow: none;
   }
 }
