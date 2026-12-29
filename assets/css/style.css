@@ -50,6 +50,7 @@
   --line: #FFC966;
   --on-dark-soft: #FFC987;
   --lamp: rgb(255 186 74 / 0.365); /* Lampenlicht */
+  --lamp-soft: rgb(255 186 74 / 0.219); /* 60 % davon, unter heller Schrift */
 
   --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -429,33 +430,100 @@ h3 {
 
 /* ---------- Einstieg ---------- */
 
+/* Text und Foto teilen sich die Fläche: Der Text beginnt auf der Kante der Inhaltsspalte, das Foto reicht von der Mitte bis zum Fensterrand.
+   Das Heftblatt mit dem Text liegt wie abgerissen auf dem Foto: Das Foto reicht um --tear-overlap darunter, die Maske schneidet es an der Risskante ab. */
 .hero {
-  overflow: hidden;
+  --tear-overlap: 56px;
+  display: grid;
+  overflow: clip;
+  grid-template-columns: minmax(var(--pad), 1fr) repeat(2, minmax(0, calc(var(--content) / 2))) minmax(var(--pad), 1fr);
   border-top: 1px solid var(--grid);
   background-color: var(--paper);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-    radial-gradient(75% 95% at 76% 12%, var(--lamp), transparent 70%);
+    radial-gradient(60% 90% at 50% 10%, var(--lamp), transparent 70%);
   background-size: 32px 32px, 32px 32px, auto;
 }
 
-.hero__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 40px clamp(32px, 5vw, 64px);
-  padding-top: clamp(40px, 6vw, 84px);
-}
-
 .hero__text {
-  flex: 1.25 1 440px;
+  grid-area: 1 / 2;
+  z-index: 1;
+  align-self: center;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 26px;
-  padding-bottom: clamp(8px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 96px);
+  padding-right: clamp(28px, 4vw, 64px);
+}
+
+/* Zwei Masken: der Riss als wiederholte Kachel und die volle Fläche dahinter. Sie überlappen, damit keine Naht entsteht.
+   Chrome und Edge kennen Masken bis Version 119 nur mit -webkit-, deshalb steht jede zweimal da. */
+.hero__photo {
+  grid-area: 1 / 3 / auto / -1;
+  width: calc(100% + var(--tear-overlap));
+  max-width: none;
+  height: 100%;
+  min-height: clamp(440px, 46vw, 760px);
+  margin-left: calc(-1 * var(--tear-overlap));
+  object-fit: cover;
+  object-position: 45% 50%;
+  -webkit-mask:
+    url('../img/riss-senkrecht-maske.svg') 0 0 / 112px 900px repeat-y,
+    linear-gradient(#000 0 0) 100% 0 / calc(100% - 106px) 100% no-repeat;
+  mask:
+    url('../img/riss-senkrecht-maske.svg') 0 0 / 112px 900px repeat-y,
+    linear-gradient(#000 0 0) 100% 0 / calc(100% - 106px) 100% no-repeat;
+}
+
+/* Helle Papierfaser entlang der Risskante. Die vier SVG-Kacheln erzeugt ein Skript, das nur lokal liegt (.claude/risskante). */
+.hero::after {
+  content: '';
+  grid-area: 1 / 3;
+  width: 112px;
+  margin-left: calc(-1 * var(--tear-overlap));
+  background: url('../img/riss-senkrecht-kante.svg') 0 0 / 112px 900px repeat-y;
+  filter: drop-shadow(5px 2px 5px rgb(60 34 0 / 0.38));
+  pointer-events: none;
+}
+
+/* Schmale Fenster: Foto in voller Breite unter dem Text, der Riss läuft waagerecht */
+@media (max-width: 899px) {
+  .hero {
+    --tear-overlap: 26px;
+  }
+
+  .hero__text {
+    grid-area: 1 / 2 / auto / 4;
+    padding-right: 0;
+  }
+
+  .hero__photo {
+    grid-area: 2 / 1 / auto / -1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 60vh;
+    margin: calc(-1 * var(--tear-overlap)) 0 0;
+    aspect-ratio: 3 / 2;
+    -webkit-mask:
+      url('../img/riss-waagerecht-maske.svg') 0 0 / 900px 68px repeat-x,
+      linear-gradient(#000 0 0) 0 100% / 100% calc(100% - 62px) no-repeat;
+    mask:
+      url('../img/riss-waagerecht-maske.svg') 0 0 / 900px 68px repeat-x,
+      linear-gradient(#000 0 0) 0 100% / 100% calc(100% - 62px) no-repeat;
+  }
+
+  .hero::after {
+    grid-area: 2 / 1 / auto / -1;
+    width: auto;
+    height: 68px;
+    margin: calc(-1 * var(--tear-overlap)) 0 0;
+    background: url('../img/riss-waagerecht-kante.svg') 0 0 / 900px 68px repeat-x;
+    filter: drop-shadow(1px 4px 4px rgb(60 34 0 / 0.34));
+  }
 }
 
 .hero__title {
@@ -483,105 +551,7 @@ h3 {
   text-wrap: balance;
 }
 
-/* Die Treppe 1–2–3–4 */
-.steps {
-  flex: 1 1 340px;
-  min-width: 0;
-  height: clamp(300px, 36vw, 30rem);
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(8px, 1.2vw, 16px);
-}
-
-.step {
-  flex: 1 1 0;
-  min-width: 0;
-  height: var(--height);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(8px, 1.2vw, 18px) clamp(5px, 0.9vw, 18px);
-  border-radius: clamp(12px, 1.6vw, 22px) clamp(12px, 1.6vw, 22px) 0 0;
-  background: var(--fill);
-  color: var(--cream);
-  text-decoration: none;
-  animation: step-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--order) * 90ms);
-  transition: height 0.2s ease-out;
-}
-
-/* Unter Maus und Tastaturfokus wird die Stufe wirklich höher: Der Fuß bleibt stehen, nur die Oberkante steigt. */
-@media (hover: hover) and (pointer: fine) {
-  .step:hover {
-    height: calc(var(--height) + 12px);
-  }
-}
-
-.step:focus-visible {
-  height: calc(var(--height) + 12px);
-}
-
-.step:hover {
-  color: var(--cream);
-}
-
-.step:hover .step__label,
-.step:focus-visible .step__label {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.step:active .step__label {
-  text-decoration-thickness: 2px;
-}
-
-/* Der Fokusrahmen liegt innen, weil der Einstieg unten bündig abschneidet. */
-.step:focus-visible {
-  outline-color: currentColor;
-  outline-offset: -6px;
-}
-
-.step--1 { --height: 40%; --order: 0; --fill: var(--blue); }
-.step--2 { --height: 60%; --order: 1; --fill: var(--red); }
-.step--3 { --height: 80%; --order: 2; --fill: var(--yellow); }
-.step--4 { --height: 100%; --order: 3; --fill: var(--green); }
-
-.step--3,
-.step--3:hover {
-  color: var(--ink);
-}
-
-/* Schmale Fenster: niedrigere Treppe, die unterste Stufe bleibt hoch genug für Ziffer und zwei Zeilen Text. */
-@media (max-width: 780px) {
-  .steps {
-    height: 200px;
-  }
-
-  .step--1 { --height: 46%; }
-  .step--2 { --height: 64%; }
-  .step--3 { --height: 82%; }
-}
-
-.step__num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-
-.step__label {
-  font-weight: 600;
-  font-size: clamp(0.8125rem, 3.7vw, 0.875rem);
-  line-height: 1.2;
-}
-
-@keyframes step-rise {
-  from { transform: translateY(100%); }
-  to { transform: none; }
-}
-
-/* Das Wichtigste in Kürze. Die Eichenkante ist der Tisch, auf dem die Treppe steht. */
+/* Das Wichtigste in Kürze. Die Eichenkante schließt den Einstieg ab. */
 .facts {
   border-top: 8px solid var(--wood);
   background: var(--ink);
@@ -612,8 +582,10 @@ h3 {
     gap: 24px;
   }
 
+  /* In normaler Schriftgröße passt jede Angabe in eine Zeile, vergrößert darf sie umbrechen. */
   .facts strong {
     font-size: clamp(1.25rem, 5.4vw, 1.5rem);
+    white-space: normal;
   }
 }
 
@@ -803,7 +775,7 @@ h3 {
   padding: clamp(56px, 8vw, 104px) var(--pad);
   /* Gedämpftes Lampenlicht: Die helle Schrift muss auch in der Mitte lesbar bleiben. */
   background:
-    radial-gradient(55% 100% at 50% 35%, color-mix(in srgb, var(--lamp) 60%, transparent), transparent 70%),
+    radial-gradient(55% 100% at 50% 35%, var(--lamp-soft), transparent 70%),
     var(--red);
   color: var(--cream);
   text-align: center;
@@ -894,8 +866,14 @@ h3 {
     padding-inline: 0;
   }
 
-  .stages__corner {
-    display: none;
+  /* Nur optisch versteckt: Fehlte die Eckzelle ganz, ordneten Vorleseprogramme die Klassenstufen um eine Spalte versetzt zu. */
+  .stages__row .stages__corner {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .stages__row .stages__topic {
@@ -1239,9 +1217,12 @@ h3 {
   gap: 14px;
 }
 
+/* Die E-Mail-Adresse passt ab 320 px in eine Zeile. Bei vergrößerter Schrift bricht sie um, statt aus dem Fenster zu ragen. */
 .contact__actions .btn {
+  max-width: 100%;
   min-height: 60px;
-  padding-inline: 26px;
+  padding: 8px min(26px, 6.5vw);
+  overflow-wrap: anywhere;
 }
 
 .contact__card {
@@ -1367,18 +1348,11 @@ h3 {
     scroll-behavior: auto;
   }
 
-  .step,
   .pricing.is-enhanced .term.is-active .plan__price {
     animation: none;
   }
 
-  .btn,
-  .step {
+  .btn {
     transition: none;
-  }
-
-  .step:hover,
-  .step:focus-visible {
-    height: var(--height);
   }
 }
