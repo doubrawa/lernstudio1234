@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nachhilfe in Deisenhausen bei Krumbach – Lernstudio 1234</title>
+<title>Nachhilfe bei Krumbach – Mathe &amp; Deutsch | Lernstudio 1234</title>
 <meta name="description" content="Nachhilfe in Deisenhausen bei Krumbach (Schwaben): Deutsch und Mathe für die Klassen 1 bis 10 bei Lehrerin Angelika Schuster. Höchstens zwei Kinder pro Stunde.">
 <!-- Nur für die Vorschau: Suchmaschinen sollen die Seite noch nicht aufnehmen. Beim Livegang entfernen. -->
 <meta name="robots" content="noindex">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Lernstudio 1234">
-<meta property="og:title" content="Nachhilfe in Deisenhausen bei Krumbach – Lernstudio 1234">
+<meta property="og:title" content="Nachhilfe bei Krumbach – Mathe &amp; Deutsch | Lernstudio 1234">
 <meta property="og:description" content="Schritt für Schritt leichter lernen: Nachhilfe in Deutsch und Mathe für die Klassen 1 bis 10 bei Lehrerin Angelika Schuster.">
 <meta property="og:url" content="https://lernstudio1234.de/">
 <meta property="og:image" content="https://lernstudio1234.de/assets/img/og-image.png">
@@ -35,8 +35,10 @@
   "description": "Nachhilfe in Deisenhausen bei Krumbach für die Klassen 1 bis 10 in Deutsch und Mathematik.",
   "areaServed": ["Deisenhausen", "Krumbach (Schwaben)", "Landkreis Günzburg"],
   "url": "https://lernstudio1234.de/",
-  "telephone": "+49 8282 5743",
+  "image": "https://lernstudio1234.de/assets/img/og-image.png",
+  "telephone": ["+49 8282 5743", "+49 175 7089776"],
   "email": "info@lernstudio1234.de",
+  "priceRange": "127–240 € im Monat",
   "founder": { "@type": "Person", "name": "Angelika Schuster" },
   "address": {
     "@type": "PostalAddress",
@@ -90,7 +92,11 @@
     <p class="lead">Ich bin Angelika Schuster, ausgebildete Lehrerin. In meinem kleinen Lernstudio in Deisenhausen bei Krumbach lernen höchstens zwei Kinder gleichzeitig – mit Ruhe, mit Zeit und mit Freude an der Sache.</p>
     <a class="btn btn--primary" href="#kontakt">Kennenlernen vereinbaren</a>
   </div>
-  <img class="hero__photo" src="assets/img/hero-schreiben.jpg" alt="Zwei Hände, eine schreibt mit Bleistift in ein kariertes Heft" width="1600" height="1067" fetchpriority="high">
+  <!-- sizes: Ab 900 px füllt das Foto die rechte Hälfte und wird höher als breit, deshalb zählt dort seine Höhe. -->
+  <picture>
+    <source type="image/webp" srcset="assets/img/hero-schreiben-800.webp 800w, assets/img/hero-schreiben-1200.webp 1200w, assets/img/hero-schreiben-1600.webp 1600w" sizes="(min-width: 2170px) calc(50vw + 56px), (min-width: 1652px) 1140px, (min-width: 900px) 69vw, 100vw">
+    <img class="hero__photo" src="assets/img/hero-schreiben.jpg" alt="Zwei Hände, eine schreibt mit Bleistift in ein kariertes Heft" width="1600" height="1067" fetchpriority="high">
+  </picture>
 </section>
 
 <section class="facts" aria-label="Das Wichtigste in Kürze">
@@ -106,16 +112,19 @@
   <div class="wrap">
     <header class="section-head">
       <span class="num num--blue" aria-hidden="true">1</span>
-      <h2 id="lernstudio-titel">Zeit für Ihr Kind&nbsp;– und für das, was gerade schwerfällt.</h2>
+      <h2 id="lernstudio-titel">Zeit für Ihr Kind&nbsp;– und für das, was gerade schwerfällt</h2>
     </header>
     <div class="about">
       <figure class="portrait" data-portrait>
-        <img src="assets/img/portrait.jpg" alt="Angelika Schuster" width="900" height="1125" loading="lazy">
+        <picture>
+          <source type="image/webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-760.webp 760w" sizes="(min-width: 420px) 380px, calc(100vw - 40px)">
+          <img src="assets/img/portrait.jpg" alt="Angelika Schuster" width="900" height="1125" loading="lazy">
+        </picture>
         <p class="portrait__fallback">Liebe Eltern,<br>schön, dass Sie hier sind!</p>
       </figure>
       <div class="about__text">
         <p>Mit dem Lernstudio habe ich mir einen Wunsch erfüllt: einen Ort, an dem Kinder und Jugendliche entspannt lernen können.</p>
-        <p>Lernschwierigkeiten verschwinden nicht über Nacht. Sie nachhaltig zu überwinden braucht etwas Zeit – geben Sie Ihrem Kind und mir diese Zeit.</p>
+        <p>Lernschwierigkeiten verschwinden nicht über Nacht. Es braucht etwas Zeit, sie nachhaltig zu überwinden – geben Sie Ihrem Kind und mir diese Zeit.</p>
         <p class="signature">Angelika Schuster</p>
       </div>
     </div>
@@ -196,10 +205,8 @@
         </p>
       </div>
       <ul class="extras__list">
+        <li>Gezielte Vorbereitung auf Schulaufgaben, Übertritt und Jahrgangsstufentest</li>
         <li>Ferienkurse, um versäumten Stoff aufzuarbeiten</li>
-        <li>Gezielte Vorbereitung auf Schulaufgaben</li>
-        <li>Gezielte Vorbereitung auf den Übertritt nach der Grundschule</li>
-        <li>Vorbereitung auf den Jahrgangsstufentest</li>
         <li>Hausaufgabenbetreuung</li>
       </ul>
     </div>
@@ -262,7 +269,7 @@
   <div class="wrap">
     <header class="section-head section-head--tight">
       <span class="num num--yellow" aria-hidden="true">3</span>
-      <h2 id="preise-titel">Klare Preise, keine Anmeldegebühr.</h2>
+      <h2 id="preise-titel">Klare Preise, keine Anmeldegebühr</h2>
     </header>
     <p class="lead">Der Monatspreis richtet sich nach Unterrichtszeit und Vertragslaufzeit. Je länger die Laufzeit, desto günstiger der Monat.</p>
 
@@ -274,6 +281,7 @@
           <button type="button" data-term-button="m6" aria-pressed="false">6 Monate</button>
           <button type="button" data-term-button="m3" aria-pressed="false">3 Monate</button>
         </div>
+        <p class="visually-hidden" role="status" data-term-status></p>
       </div>
 
       <div class="terms">
@@ -334,7 +342,7 @@
     <ul class="price-notes">
       <li>
         <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-        <div><strong>Unterricht im ganzen Schuljahr</strong><span>Der Unterricht läuft das gesamte Schuljahr über.</span></div>
+        <div><strong>Unterricht das ganze Jahr</strong><span>Auch in den Schulferien, nur im August ist Pause.</span></div>
       </li>
       <li>
         <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
@@ -349,7 +357,7 @@
     <div class="contact__text">
       <header class="section-head section-head--tight">
         <span class="num num--cream" aria-hidden="true">4</span>
-        <h2 id="kontakt-titel">Lernen wir uns kennen.</h2>
+        <h2 id="kontakt-titel">Lernen wir uns kennen</h2>
       </header>
       <p class="lead">Rufen Sie mich einfach an oder schreiben Sie mir ein paar Zeilen. Dann besprechen wir in Ruhe, wie ich Ihr Kind unterstützen kann.</p>
       <div class="contact__actions">

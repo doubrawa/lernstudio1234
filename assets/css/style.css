@@ -1,13 +1,13 @@
 /* Lernstudio 1234 – Stylesheet
    Stimmung: Schulheft am Küchentisch – Cremepapier, Nussholz, Eiche, Lampenlicht.
-   Aufbau: Schriften · Grundlagen · Kopf · Einstieg · Abschnitte · Fuß · Rechtstexte */
+   Aufbau: Schriften · Grundlagen · Kopf · Einstieg · Abschnitte · Fuß · Rechtstexte · 404 */
 
 /* ---------- Schriften (liegen lokal in assets/fonts, keine Fremdserver) ---------- */
 
 @font-face {
   font-family: 'Bricolage Grotesque';
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 700 800; /* Datei auf diese Strichstärken zugeschnitten */
   font-stretch: 100%;
   font-display: swap;
   src: url('../fonts/bricolage-grotesque.woff2') format('woff2');
@@ -24,7 +24,7 @@
 @font-face {
   font-family: 'Playwrite DE LA';
   font-style: normal;
-  font-weight: 100 400;
+  font-weight: 400; /* Datei auf diese Strichstärke zugeschnitten */
   font-display: swap;
   src: url('../fonts/playwrite-de-la.woff2') format('woff2');
 }
@@ -132,6 +132,11 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+/* Die Hülle für die Bildgrößen zählt im Layout nicht mit, nur das Bild darin. */
+picture {
+  display: contents;
 }
 
 a {
@@ -1090,6 +1095,8 @@ h3 {
   to { opacity: 1; transform: none; }
 }
 
+/* Nur für Vorleseprogramme */
+.visually-hidden,
 .pricing.is-enhanced .term__title {
   position: absolute;
   width: 1px;
@@ -1339,6 +1346,98 @@ h3 {
   min-height: 44px;
   margin-top: 48px;
   font-weight: 600;
+}
+
+/* ---------- Seite nicht gefunden (404) ---------- */
+
+/* Ein abgerissenes Heftblatt auf dem Eichentisch: Unten zeigt der Riss das Holz, das in die Kante des Fußes übergeht. */
+.lost {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 68px;
+  border-top: 1px solid var(--grid);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    radial-gradient(60% 90% at 50% 10%, var(--lamp), transparent 70%);
+  background-size: 32px 32px, 32px 32px, auto;
+}
+
+.lost::before,
+.lost::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 68px;
+}
+
+.lost::before {
+  background: var(--wood);
+  -webkit-mask:
+    url('../img/riss-waagerecht-maske.svg') 0 0 / 900px 68px repeat-x,
+    linear-gradient(#000 0 0) 0 100% / 100% 6px no-repeat;
+  mask:
+    url('../img/riss-waagerecht-maske.svg') 0 0 / 900px 68px repeat-x,
+    linear-gradient(#000 0 0) 0 100% / 100% 6px no-repeat;
+}
+
+.lost::after {
+  background: url('../img/riss-waagerecht-kante.svg') 0 0 / 900px 68px repeat-x;
+  filter: drop-shadow(1px 4px 4px rgb(60 34 0 / 0.34));
+}
+
+.lost__inner {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: clamp(48px, 8vw, 96px);
+}
+
+.lost__sum {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 10.5vw, 7rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Das Ergebnis doppelt unterstrichen, wie im Matheheft */
+.lost__sum strong {
+  color: var(--red);
+  text-decoration: underline double 0.04em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
+}
+
+.lost h1 {
+  margin-top: clamp(28px, 4vw, 44px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lost__hint {
+  max-width: 34em;
+  margin-top: 12px;
+}
+
+.lost__links,
+.lost__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.lost__links {
+  margin-top: 32px;
 }
 
 /* ---------- Weniger Bewegung ---------- */

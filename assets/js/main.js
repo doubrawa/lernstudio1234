@@ -6,6 +6,7 @@ function initPricing() {
   if (!pricing) return;
 
   const switcher = pricing.querySelector('[data-term-switch]');
+  const status = pricing.querySelector('[data-term-status]');
   const buttons = [...pricing.querySelectorAll('[data-term-button]')];
   const terms = [...pricing.querySelectorAll('[data-term]')];
 
@@ -18,8 +19,17 @@ function initPricing() {
     });
   };
 
+  // Nur für Vorleseprogramme: Die neuen Preise stehen weiter unten und würden sonst unbemerkt wechseln.
+  const announce = (button) => {
+    const lowestPrice = pricing.querySelector('.term.is-active .plan__price strong').textContent;
+    status.textContent = `Preise für ${button.textContent} Laufzeit: ab ${lowestPrice} im Monat`;
+  };
+
   buttons.forEach((button) => {
-    button.addEventListener('click', () => select(button.dataset.termButton));
+    button.addEventListener('click', () => {
+      select(button.dataset.termButton);
+      announce(button);
+    });
   });
 
   switcher.hidden = false;

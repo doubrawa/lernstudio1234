@@ -19,3 +19,6 @@ playwrite-de-la.woff2
 Bezogen am 16.11.2026 von Google Fonts (fonts.gstatic.com), jeweils der Zeichensatz „latin“
 als variable Schrift. Die Dateien liegen hier lokal, damit die Website beim Aufruf keine
 Verbindung zu Google aufbaut.
+
+Am 29.12.2026 verändert: Aus Bricolage Grotesque und Playwrite DE LA sind die ungenutzten
+Strichstärken entfernt (geblieben sind 700 bis 800 und 400). Der Zeichensatz ist unverändert.
